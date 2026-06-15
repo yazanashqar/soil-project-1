@@ -1,0 +1,181 @@
+
+<div style="padding: 1rem 0; font-family: var(--font-sans);">
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 2rem;">
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">تقليل المبيدات</div>
+      <div style="font-size: 26px; font-weight: 500; color: var(--color-text-success);">30%</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">دقة التنبؤ (AI)</div>
+      <div style="font-size: 26px; font-weight: 500; color: var(--color-text-info);">85%</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">تحسين جودة التربة</div>
+      <div style="font-size: 26px; font-weight: 500; color: var(--color-text-warning);">40%</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">حماية المحاصيل</div>
+      <div style="font-size: 26px; font-weight: 500; color: var(--color-text-danger);">25%</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #3266ad;"></span>قبل النظام</span>
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D9E75;"></span>بعد النظام (متوقع)</span>
+  </div>
+  <div style="position: relative; width: 100%; height: 240px; margin-bottom: 2rem;">
+    <canvas id="pesticideChart" role="img" aria-label="مقارنة كمية المبيدات المستخدمة قبل وبعد النظام لكل شهر">مقارنة استخدام المبيدات قبل وبعد النظام.</canvas>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E24B4A;"></span>مستوى التلوث</span>
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D9E75;"></span>مستوى pH (أمان)</span>
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #BA7517;"></span>دقة تنبؤ AI</span>
+  </div>
+  <div style="position: relative; width: 100%; height: 240px; margin-bottom: 2rem;">
+    <canvas id="soilChart" role="img" aria-label="مستوى pH والتلوث ودقة الذكاء الاصطناعي عبر الزمن">بيانات التربة والذكاء الاصطناعي عبر الأسابيع.</canvas>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #3266ad;"></span>مشاريع مشابهة</span>
+    <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D9E75;"></span>مشروعنا</span>
+  </div>
+  <div style="position: relative; width: 100%; height: 260px;">
+    <canvas id="compareChart" role="img" aria-label="مقارنة ميزات المشروع مع المشاريع المشابهة">مقارنة الميزات.</canvas>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو'];
+
+new Chart(document.getElementById('pesticideChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [
+      {
+        label: 'قبل النظام',
+        data: [80, 90, 75, 95, 85, 88],
+        backgroundColor: 'rgba(50,102,173,0.7)',
+        borderColor: '#3266ad',
+        borderWidth: 1,
+        borderRadius: 4,
+      },
+      {
+        label: 'بعد النظام (متوقع)',
+        data: [56, 63, 52, 66, 59, 61],
+        backgroundColor: 'rgba(29,158,117,0.7)',
+        borderColor: '#1D9E75',
+        borderWidth: 1,
+        borderRadius: 4,
+        borderDash: [4,2],
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: { display: true, text: 'الكمية (لتر/هكتار)', font: { size: 11 } },
+        ticks: { font: { size: 11 } }
+      },
+      x: { ticks: { font: { size: 11 }, autoSkip: false } }
+    }
+  }
+});
+
+const weeks = ['أسبوع 1','أسبوع 2','أسبوع 3','أسبوع 4','أسبوع 5','أسبوع 6','أسبوع 7','أسبوع 8'];
+new Chart(document.getElementById('soilChart'), {
+  type: 'line',
+  data: {
+    labels: weeks,
+    datasets: [
+      {
+        label: 'مستوى التلوث',
+        data: [70, 65, 80, 55, 45, 35, 30, 25],
+        borderColor: '#E24B4A',
+        backgroundColor: 'rgba(226,75,74,0.1)',
+        borderWidth: 2,
+        tension: 0.4,
+        fill: true,
+        pointStyle: 'circle',
+      },
+      {
+        label: 'مستوى pH',
+        data: [5.5, 5.8, 5.4, 6.0, 6.3, 6.6, 6.8, 7.0],
+        borderColor: '#1D9E75',
+        backgroundColor: 'rgba(29,158,117,0.1)',
+        borderWidth: 2,
+        tension: 0.4,
+        fill: true,
+        pointStyle: 'triangle',
+        yAxisID: 'y2',
+      },
+      {
+        label: 'دقة تنبؤ AI (%)',
+        data: [60, 65, 68, 72, 76, 80, 83, 85],
+        borderColor: '#BA7517',
+        borderWidth: 2,
+        borderDash: [5,3],
+        tension: 0.4,
+        pointStyle: 'rect',
+        yAxisID: 'y3',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y:  { position: 'left',  title: { display: true, text: 'تلوث (%)', font: { size: 10 } }, ticks: { font: { size: 10 } } },
+      y2: { position: 'right', title: { display: true, text: 'pH', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { drawOnChartArea: false } },
+      y3: { position: 'right', title: { display: true, text: 'دقة (%)', font: { size: 10 } }, ticks: { font: { size: 10 } }, grid: { drawOnChartArea: false }, offset: true },
+      x: { ticks: { font: { size: 10 }, autoSkip: false, maxRotation: 30 } }
+    }
+  }
+});
+
+new Chart(document.getElementById('compareChart'), {
+  type: 'radar',
+  data: {
+    labels: ['المراقبة البيئية', 'التنبؤ بالذكاء الاصطناعي', 'إدارة المبيدات', 'النسخة الرقمية\n(Digital Twin)', 'سهولة الاستخدام', 'التكلفة المنخفضة'],
+    datasets: [
+      {
+        label: 'مشاريع مشابهة',
+        data: [80, 30, 40, 10, 50, 45],
+        borderColor: '#3266ad',
+        backgroundColor: 'rgba(50,102,173,0.15)',
+        borderWidth: 2,
+        pointBackgroundColor: '#3266ad',
+      },
+      {
+        label: 'مشروعنا',
+        data: [90, 85, 80, 90, 80, 75],
+        borderColor: '#1D9E75',
+        backgroundColor: 'rgba(29,158,117,0.2)',
+        borderWidth: 2,
+        pointBackgroundColor: '#1D9E75',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        ticks: { stepSize: 20, font: { size: 10 } },
+        pointLabels: { font: { size: 11 } }
+      }
+    }
+  }
+});
+</script>
